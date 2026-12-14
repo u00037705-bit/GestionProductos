@@ -48,9 +48,8 @@ public class ProductoServicio : IProductoServicio
             var producto = _productos.FirstOrDefault(p => p.Id == id)
             ?? throw new KeyNotFoundException($"No existe el producto con Id {id}.");
             if (producto.Stock + cantidad < 0)
-                throw new InvalidOperationException($"Stock insuficiente: hay {producto.Stock}
-                unidades.");
-                producto.Stock += cantidad;
+                throw new InvalidOperationException($"Stock insuficiente: hay {producto.Stock} unidades.");
+            producto.Stock += cantidad;
             return producto;
         }
     }
